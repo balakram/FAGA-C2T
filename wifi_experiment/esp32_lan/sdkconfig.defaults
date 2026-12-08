@@ -1,0 +1,4 @@
+# FAGA-C2T networked experiment: same CPU settings as the benchmark (Table 13)
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_ESP_TASK_WDT_PANIC=n
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192

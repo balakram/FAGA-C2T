@@ -1,0 +1,86 @@
+{
+ "ops": {
+  "registration (SD)": {
+   "T_mo": 7,
+   "T_h": 8,
+   "T_ao": 6
+  },
+  "registration (PCS)": {
+   "T_mo": 4,
+   "T_ao": 1,
+   "T_h": 6
+  },
+  "registration import (LA)": {
+   "T_mo": 3,
+   "T_ao": 3,
+   "T_h": 4
+  },
+  "auth (SD)": {
+   "T_mo": 5,
+   "T_h": 19,
+   "T_ao": 1
+  },
+  "auth (LA)": {
+   "T_mo": 5,
+   "T_h": 19,
+   "T_ao": 1
+  },
+  "GKD incl. ACK verification (LA, k=3)": {
+   "T_h": 12,
+   "T_enc": 3
+  },
+  "GKD incl. ACK (SD, per member)": {
+   "T_h": 8,
+   "T_dec": 1
+  }
+ },
+ "sizes_bytes": {
+  "REG1 SD->PCS": 156,
+  "REG2 PCS->SD": 394,
+  "REG3 PCS->LA": 182,
+  "M1 SD->LA": 91,
+  "M2 LA->SD": 179,
+  "M3 SD->LA": 114,
+  "GKD LA->group (k=3)": 270,
+  "ACK SD->LA": 42,
+  "GKD LA->group (k=2)": 194
+ },
+ "negative_tests": {
+  "tampered E_F (MITM)": "reject at SD: sigma_F",
+  "forged sigma_D": "reject at LA: sigma_D",
+  "replayed M1 (same N_D)": "reject: replay cache",
+  "stale timestamp": "reject: stale T1",
+  "public-key replacement (record)": "reject: record signature invalid",
+  "sign with Z_i only (curious PCS)": "reject: invalid signature",
+  "sign with R_i only (no partial key)": "reject: invalid signature",
+  "revoked device obtains GK_{eps+1}": "not a member",
+  "revoked device re-authenticates": "reject: revoked",
+  "rollback to old epoch broadcast": "reject: non-monotonic epoch (rollback)",
+  "insider forges another member's ACK (group-key MAC)": "reject: ACK not under member's K_a",
+  "insider forges another member's ACK (own K_a)": "reject: ACK not under member's K_a",
+  "M2 with rolled-back ver_RL (device check)": "reject at SD: ver_RL rollback",
+  "M2 with altered ver_RL (signature binding)": "reject at SD: sigma_F"
+ },
+ "test_vector": {
+  "MSK": "0xb4ade2a2e9404047f56f64d4e10bed17932bb5863180881f7506e90a9c3ebbb1",
+  "PK": "020bd58bb840bcaff60de70d80e10f8f68b3aef656a3fb07714d150336279ed502",
+  "ID_D0": "53442d30303030000000000000000000",
+  "R_D0": "0x6542244fe452eb9dfadc4dbc7541cfb86e63ea0d79a893157990edac8f989746",
+  "Z_D0": "0x913d3fd121ac911b1e91ba425c850f45088ab647b3f16c0bc63dc29c164d723d",
+  "Q_D0": "03d13e1a7542e7762a3535cbaca44f61ce460130f04c5e00f838cce7876f32c537",
+  "sid_D0": "e9e57142ea84775135333941f9d1e29f90a8f5bf9c3832415b86984214ddcef0",
+  "SK_D0": "536050e3b10b7d05cb15f549f23c8fd62d8a0e6e073d4b3b20579b24233def2b",
+  "GK_eps1": "45382638bc2ca2adc79cb828c267c4423153b8f81cf17f3fa4a6e351e706a232",
+  "GK_eps2": "8f42c7cf87d8b0ad68621d2475fb4ac27970b377244d9aa9fc1e305e8701d282"
+ }
+}
+
+--- cost (analytical, Table 9 unit costs) ---
+registration (SD)                      6T_ao + 8T_h + 7T_mo                     3.081 ms
+registration (PCS)                     1T_ao + 6T_h + 4T_mo                     1.600 ms
+registration import (LA)               3T_ao + 4T_h + 3T_mo                     1.357 ms
+auth (SD)                              1T_ao + 19T_h + 5T_mo                    2.097 ms
+auth (LA)                              1T_ao + 19T_h + 5T_mo                    2.097 ms
+GKD incl. ACK verification (LA, k=3)   3T_enc + 12T_h                           0.591 ms
+GKD incl. ACK (SD, per member)         1T_dec + 8T_h                            0.174 ms
+ALL CORRECTNESS ASSERTIONS PASSED

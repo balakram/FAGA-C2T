@@ -1,0 +1,382 @@
+Setting PYTHONNOUSERSITE, was not set
+Using Python in C:\Espressif\python_env\idf5.3_py3.11_env\Scripts\
+Python 3.11.2
+Using Git in C:\Espressif\tools\idf-git\2.44.0\cmd\
+git version 2.44.0.windows.1
+Checking Python compatibility
+Setting IDF_PATH: C:\Espressif\frameworks\esp-idf-v5.3.1
+
+Adding ESP-IDF tools to PATH...
+WARNING: The following issue occurred while accessing the ESP-IDF version file in the Python environment: [Errno 2] No such file or directory: 'C:\\Espressif\\python_env\\idf5.3_py3.11_env\\idf_version.txt'. (Diagnostic information. It can be ignored.)
+    C:\Espressif\tools\xtensa-esp-elf-gdb\14.2_20240403\xtensa-esp-elf-gdb\bin
+    C:\Espressif\tools\riscv32-esp-elf-gdb\14.2_20240403\riscv32-esp-elf-gdb\bin
+    C:\Espressif\tools\xtensa-esp-elf\esp-13.2.0_20240530\xtensa-esp-elf\bin
+    C:\Espressif\tools\esp32ulp-elf\2.38_20240113\esp32ulp-elf\bin
+    C:\Espressif\tools\cmake\3.24.0\bin                                C:\Espressif\tools\openocd-esp32\v0.12.0-esp32-20240318\openocd
+-esp32\bin
+    C:\Espressif\tools\ninja\1.11.1\
+    C:\Espressif\tools\idf-exe\1.0.3\                                  C:\Espressif\tools\ccache\4.8\ccache-4.8-windows-x86_64
+    C:\Espressif\tools\dfu-util\0.11\dfu-util-0.11-win64
+    C:\Espressif\frameworks\esp-idf-v5.3.1\tools
+
+Checking if Python packages are up to date...
+Constraint file: C:\Espressif\espidf.constraints.v5.3.txt
+Requirement files:
+ - C:\Espressif\frameworks\esp-idf-v5.3.1\tools\requirements\requir
+ements.core.txt
+Python being checked: C:\Espressif\python_env\idf5.3_py3.11_env\Scr
+ipts\python.exe                                                    Python requirements are satisfied.
+                                                                   Detected installed tools that are not currently used by active ESP-
+IDF version.
+For removing old versions of amazon-corretto-11-x64-windows-jdk, es
+pressif-ide, idf-driver, idf-python-wheels use command 'python.exe C:\Espressif\frameworks\esp-idf-v5.3.1\tools\idf_tools.py uninstall
+'                                                                  For free up even more space, remove installation packages of those tools. Use option 'python.exe C:\Espressif\frameworks\esp-idf-v5.3.1\tools\idf_tools.py uninstall --remove-archives'.
+                                                                                                                                      Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+
+C:\Espressif\frameworks\esp-idf-v5.3.1>cd C:\Users\bala\workspace\f
+aga_lan\esp32_lan
+
+C:\Users\bala\workspace\faga_lan\esp32_lan>idf.py menuconfig       Executing action: menuconfig
+
+
+
+Running ninja in directory C:\Users\bala\workspace\faga_lan\esp32_lan\build
+Executing "ninja menuconfig"...
+[0/1] cmd.exe /C "cd /D C:\Users...ce/faga_lan/esp32_lan/sdkconfigLoading defaults file C:/Users/bala/workspace/faga_lan/esp32_lan/sdkconfig.defaults...
+C:/Espressif/frameworks/esp-idf-v5.3.1/Kconfig:15: warning: IDF_ENV_FPGA has 'option env="IDF_ENV_FPGA"', but the environment variable IDF_ENV_FPGA is not set
+Loaded configuration 'C:/Users/bala/workspace/faga_lan/esp32_lan/sdkconfig'
+No changes to save (for 'C:/Users/bala/workspace/faga_lan/esp32_lan/sdkconfig')
+Loading defaults file C:/Users/bala/workspace/faga_lan/esp32_lan/sdkconfig.defaults...
+
+
+C:\Users\bala\workspace\faga_lan\esp32_lan>findstr FAGA sdkconfig
+# FAGA-C2T experiment
+CONFIG_FAGA_LA_IP="192.168.0.168"
+CONFIG_FAGA_LA_PORT=50000
+# end of FAGA-C2T experiment
+
+C:\Users\bala\workspace\faga_lan\esp32_lan>idf.py -p COM3 build flash monitor
+Executing action: all (aliases: build)
+Running ninja in directory C:\Users\bala\workspace\faga_lan\esp32_lan\build
+Executing "ninja all"...
+-- ccache will be used for faster recompilation
+-- git describe returned 'fatal: bad revision 'HEAD''
+-- Could not use 'git describe' to determine PROJECT_VER.
+-- Building ESP-IDF components for target esp32
+-- Project sdkconfig file C:/Users/bala/workspace/faga_lan/esp32_lan/sdkconfig
+Loading defaults file C:/Users/bala/workspace/faga_lan/esp32_lan/sdkconfig.defaults...
+-- Compiler supported targets: xtensa-esp-elf
+-- App "faga_c2t_lan" version: 1
+-- Adding linker script C:/Users/bala/workspace/faga_lan/esp32_lan/build/esp-idf/esp_system/ld/memory.ld
+-- Adding linker script C:/Users/bala/workspace/faga_lan/esp32_lan/build/esp-idf/esp_system/ld/sections.ld.in
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.api.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.libgcc.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.newlib-data.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.syscalls.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.newlib-funcs.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/soc/esp32/ld/esp32.peripherals.ld
+-- Components: app_trace app_update bootloader bootloader_support bt cmock console cxx driver efuse esp-tls esp_adc esp_app_format esp_bootloader_format esp_coex esp_common esp_driver_ana_cmpr esp_driver_cam esp_driver_dac esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_i2s esp_driver_isp esp_driver_jpeg esp_driver_ledc esp_driver_mcpwm esp_driver_parlio esp_driver_pcnt esp_driver_ppa esp_driver_rmt esp_driver_sdio esp_driver_sdm esp_driver_sdmmc esp_driver_sdspi esp_driver_spi esp_driver_touch_sens esp_driver_tsens esp_driver_uart esp_driver_usb_serial_jtag esp_eth esp_event esp_gdbstub esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_lcd esp_local_ctrl esp_mm esp_netif esp_netif_stack esp_partition esp_phy esp_pm esp_psram esp_ringbuf esp_rom esp_system esp_timer esp_vfs_console esp_wifi espcoredump esptool_py fatfs freertos hal heap http_parser idf_test ieee802154 json log lwip main mbedtls mqtt newlib nvs_flash nvs_sec_provider openthread partition_table perfmon protobuf-c protocomm pthread sdmmc soc spi_flash spiffs tcp_transport ulp unity usb vfs wear_levelling wifi_provisioning wpa_supplicant xtensa
+-- Component paths: C:/Espressif/frameworks/esp-idf-v5.3.1/components/app_trace C:/Espressif/frameworks/esp-idf-v5.3.1/components/app_update C:/Espressif/frameworks/esp-idf-v5.3.1/components/bootloader C:/Espressif/frameworks/esp-idf-v5.3.1/components/bootloader_support C:/Espressif/frameworks/esp-idf-v5.3.1/components/bt C:/Espressif/frameworks/esp-idf-v5.3.1/components/cmock C:/Espressif/frameworks/esp-idf-v5.3.1/components/console C:/Espressif/frameworks/esp-idf-v5.3.1/components/cxx C:/Espressif/frameworks/esp-idf-v5.3.1/components/driver C:/Espressif/frameworks/esp-idf-v5.3.1/components/efuse C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp-tls C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_adc C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_app_format C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_bootloader_format C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_coex C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_common C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_ana_cmpr C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_cam C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_dac C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_gpio C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_gptimer C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_i2c C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_i2s C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_isp C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_jpeg C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_ledc C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_mcpwm C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_parlio C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_pcnt C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_ppa C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_rmt C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_sdio C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_sdm C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_sdmmc C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_sdspi C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_spi C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_touch_sens C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_tsens C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_uart C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_driver_usb_serial_jtag C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_eth C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_event C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_gdbstub C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_hid C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_http_client C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_http_server C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_https_ota C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_https_server C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_hw_support C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_lcd C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_local_ctrl C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_mm C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_netif C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_netif_stack C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_partition C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_phy C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_pm C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_psram C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_ringbuf C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_system C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_timer C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_vfs_console C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_wifi C:/Espressif/frameworks/esp-idf-v5.3.1/components/espcoredump C:/Espressif/frameworks/esp-idf-v5.3.1/components/esptool_py C:/Espressif/frameworks/esp-idf-v5.3.1/components/fatfs C:/Espressif/frameworks/esp-idf-v5.3.1/components/freertos C:/Espressif/frameworks/esp-idf-v5.3.1/components/hal C:/Espressif/frameworks/esp-idf-v5.3.1/components/heap C:/Espressif/frameworks/esp-idf-v5.3.1/components/http_parser C:/Espressif/frameworks/esp-idf-v5.3.1/components/idf_test C:/Espressif/frameworks/esp-idf-v5.3.1/components/ieee802154 C:/Espressif/frameworks/esp-idf-v5.3.1/components/json C:/Espressif/frameworks/esp-idf-v5.3.1/components/log C:/Espressif/frameworks/esp-idf-v5.3.1/components/lwip C:/Users/bala/workspace/faga_lan/esp32_lan/main C:/Espressif/frameworks/esp-idf-v5.3.1/components/mbedtls C:/Espressif/frameworks/esp-idf-v5.3.1/components/mqtt C:/Espressif/frameworks/esp-idf-v5.3.1/components/newlib C:/Espressif/frameworks/esp-idf-v5.3.1/components/nvs_flash C:/Espressif/frameworks/esp-idf-v5.3.1/components/nvs_sec_provider C:/Espressif/frameworks/esp-idf-v5.3.1/components/openthread C:/Espressif/frameworks/esp-idf-v5.3.1/components/partition_table C:/Espressif/frameworks/esp-idf-v5.3.1/components/perfmon C:/Espressif/frameworks/esp-idf-v5.3.1/components/protobuf-c C:/Espressif/frameworks/esp-idf-v5.3.1/components/protocomm C:/Espressif/frameworks/esp-idf-v5.3.1/components/pthread C:/Espressif/frameworks/esp-idf-v5.3.1/components/sdmmc C:/Espressif/frameworks/esp-idf-v5.3.1/components/soc C:/Espressif/frameworks/esp-idf-v5.3.1/components/spi_flash C:/Espressif/frameworks/esp-idf-v5.3.1/components/spiffs C:/Espressif/frameworks/esp-idf-v5.3.1/components/tcp_transport C:/Espressif/frameworks/esp-idf-v5.3.1/components/ulp C:/Espressif/frameworks/esp-idf-v5.3.1/components/unity C:/Espressif/frameworks/esp-idf-v5.3.1/components/usb C:/Espressif/frameworks/esp-idf-v5.3.1/components/vfs C:/Espressif/frameworks/esp-idf-v5.3.1/components/wear_levelling C:/Espressif/frameworks/esp-idf-v5.3.1/components/wifi_provisioning C:/Espressif/frameworks/esp-idf-v5.3.1/components/wpa_supplicant C:/Espressif/frameworks/esp-idf-v5.3.1/components/xtensa
+-- Configuring done
+-- Generating done
+-- Build files have been written to: C:/Users/bala/workspace/faga_lan/esp32_lan/build
+[257/946] Performing build step for 'bootloader'
+-- Building ESP-IDF components for target esp32
+-- Project sdkconfig file C:/Users/bala/workspace/faga_lan/esp32_lan/sdkconfig
+-- Compiler supported targets: xtensa-esp-elf
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/soc/esp32/ld/esp32.peripherals.ld
+-- Bootloader project name: "bootloader" version: 1
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.api.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.libgcc.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom/esp32/ld/esp32.rom.newlib-funcs.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/bootloader/subproject/main/ld/esp32/bootloader.ld
+-- Adding linker script C:/Espressif/frameworks/esp-idf-v5.3.1/components/bootloader/subproject/main/ld/esp32/bootloader.rom.ld
+-- Components: bootloader bootloader_support efuse esp_app_format esp_bootloader_format esp_common esp_hw_support esp_rom esp_system esptool_py freertos hal log main micro-ecc newlib partition_table soc spi_flash xtensa
+-- Component paths: C:/Espressif/frameworks/esp-idf-v5.3.1/components/bootloader C:/Espressif/frameworks/esp-idf-v5.3.1/components/bootloader_support C:/Espressif/frameworks/esp-idf-v5.3.1/components/efuse C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_app_format C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_bootloader_format C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_common C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_hw_support C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_rom C:/Espressif/frameworks/esp-idf-v5.3.1/components/esp_system C:/Espressif/frameworks/esp-idf-v5.3.1/components/esptool_py C:/Espressif/frameworks/esp-idf-v5.3.1/components/freertos C:/Espressif/frameworks/esp-idf-v5.3.1/components/hal C:/Espressif/frameworks/esp-idf-v5.3.1/components/log C:/Espressif/frameworks/esp-idf-v5.3.1/components/bootloader/subproject/main C:/Espressif/frameworks/esp-idf-v5.3.1/components/bootloader/subproject/components/micro-ecc C:/Espressif/frameworks/esp-idf-v5.3.1/components/newlib C:/Espressif/frameworks/esp-idf-v5.3.1/components/partition_table C:/Espressif/frameworks/esp-idf-v5.3.1/components/soc C:/Espressif/frameworks/esp-idf-v5.3.1/components/spi_flash C:/Espressif/frameworks/esp-idf-v5.3.1/components/xtensa
+-- Configuring done
+-- Generating done
+-- Build files have been written to: C:/Users/bala/workspace/faga_lan/esp32_lan/build/bootloader
+[1/1] cmd.exe /C "cd /D C:\Users...build/bootloader/bootloader.bin
+Bootloader binary size 0x6880 bytes. 0x780 bytes (7%) free.
+[943/944] Generating binary image from built executable
+esptool.py v4.8.1
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+Generated C:/Users/bala/workspace/faga_lan/esp32_lan/build/faga_c2t_lan.bin
+[944/944] cmd.exe /C "cd /D C:\U...sp32_lan/build/faga_c2t_lan.bin
+faga_c2t_lan.bin binary size 0xc3580 bytes. Smallest app partition is 0x100000 bytes. 0x3ca80 bytes (24%) free.
+Executing action: flash
+Running ninja in directory C:\Users\bala\workspace\faga_lan\esp32_lan\build
+Executing "ninja flash"...
+[1/5] cmd.exe /C "cd /D C:\Users...sp32_lan/build/faga_c2t_lan.bin
+faga_c2t_lan.bin binary size 0xc3580 bytes. Smallest app partition is 0x100000 bytes. 0x3ca80 bytes (24%) free.
+[1/1] cmd.exe /C "cd /D C:\Users...build/bootloader/bootloader.bin
+Bootloader binary size 0x6880 bytes. 0x780 bytes (7%) free.
+[2/3] cmd.exe /C "cd /D C:\Espre...tition_table/partition-table.bi
+esptool.py v4.8.1
+Serial port COM3
+Connecting......
+Chip is ESP32-D0WD-V3 (revision v3.1)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: f4:65:0b:4a:93:d0
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00001000 to 0x00007fff...
+Flash will be erased from 0x00010000 to 0x000d3fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 26752 bytes to 16361...
+Writing at 0x00001000... (100 %)
+Wrote 26752 bytes (16361 compressed) at 0x00001000 in 0.8 seconds (effective 280.4 kbit/s)...
+Hash of data verified.
+Compressed 800128 bytes to 510162...
+Writing at 0x00010000... (3 %)
+Writing at 0x0001c623... (6 %)
+Writing at 0x0002414e... (9 %)
+Writing at 0x000291ec... (12 %)
+Writing at 0x00033ec0... (15 %)
+Writing at 0x00039f98... (18 %)
+Writing at 0x0003fac6... (21 %)
+Writing at 0x000454b8... (25 %)
+Writing at 0x0004ae9d... (28 %)
+Writing at 0x00050afd... (31 %)
+Writing at 0x00056306... (34 %)
+Writing at 0x0005be38... (37 %)
+Writing at 0x00061b93... (40 %)
+Writing at 0x000678d3... (43 %)
+Writing at 0x0006e0c9... (46 %)
+Writing at 0x00073b1e... (50 %)
+Writing at 0x000791e7... (53 %)
+Writing at 0x0007e4ba... (56 %)
+Writing at 0x00083a4d... (59 %)
+Writing at 0x00088cbf... (62 %)
+Writing at 0x0008e49f... (65 %)
+Writing at 0x00093b2e... (68 %)
+Writing at 0x000996fa... (71 %)
+Writing at 0x0009ee4f... (75 %)
+Writing at 0x000a4bde... (78 %)
+Writing at 0x000aa6c1... (81 %)
+Writing at 0x000b011f... (84 %)
+Writing at 0x000b8bab... (87 %)
+Writing at 0x000c186f... (90 %)
+Writing at 0x000c73a8... (93 %)
+Writing at 0x000cd228... (96 %)
+Writing at 0x000d260d... (100 %)
+Wrote 800128 bytes (510162 compressed) at 0x00010000 in 12.3 seconds (effective 518.8 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (effective 491.9 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+eworks/esp-idf-v5.3.1/components/esptool_py/run_serial_tool.cmake"
+Executing action: monitor
+Running idf_monitor in directory C:\Users\bala\workspace\faga_lan\esp32_lan
+Executing "C:\Espressif\python_env\idf5.3_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.3.1\tools/idf_monitor.py -p COM3 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\bala\workspace\faga_lan\esp32_lan\build\faga_c2t_lan.elf --force-color -m 'C:\Espressif\python_env\idf5.3_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.3.1\tools\idf.py' '-p' 'COM3'"...
+--- Warning: GDB cannot open serial ports accessed as COMx
+--- Using \\.\COM3 instead...
+--- esp-idf-monitor 1.5.0 on \\.\COM3 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7176
+load:0x40078000,len:15564
+ho 0 tail 12 room 4
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+
+load:0x40080404,len:3904
+entry 0x40080640
+I (31) boot: ESP-IDF v5.3.1-dirty 2nd stage bootloader
+I (31) boot: compile time Dec  8 2026 17:58:28
+I (31) boot: Multicore bootloader
+I (36) boot: chip revision: v3.1
+I (40) boot.esp32: SPI Speed      : 40MHz
+I (44) boot.esp32: SPI Mode       : DIO
+I (49) boot.esp32: SPI Flash Size : 2MB
+I (53) boot: Enabling RNG early entropy source...
+I (59) boot: Partition Table:
+I (62) boot: ## Label            Usage          Type ST Offset   Length
+I (70) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (77) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (85) boot:  2 factory          factory app      00 00 00010000 00100000
+I (92) boot: End of partition table
+I (96) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=20710h (132880) map
+I (150) esp_image: segment 1: paddr=00030738 vaddr=3ffb0000 size=03ed0h ( 16080) load
+I (157) esp_image: segment 2: paddr=00034610 vaddr=40080000 size=0ba08h ( 47624) load
+I (175) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=87bach (555948) map
+I (366) esp_image: segment 4: paddr=000c7bd4 vaddr=4008ba08 size=0b97ch ( 47484) load
+I (397) boot: Loaded app from partition at offset 0x10000
+I (397) boot: Disabling RNG early entropy source...
+I (409) cpu_start: Multicore app
+I (417) cpu_start: Pro cpu start user code
+I (417) cpu_start: cpu freq: 240000000 Hz
+I (417) app_init: Application information:
+I (420) app_init: Project name:     faga_c2t_lan
+I (425) app_init: App version:      1
+I (430) app_init: Compile time:     Dec  8 2026 20:28:05
+I (436) app_init: ELF file SHA256:  0190954f5...
+I (441) app_init: ESP-IDF:          v5.3.1-dirty
+I (446) efuse_init: Min chip rev:     v0.0
+I (451) efuse_init: Max chip rev:     v3.99
+I (456) efuse_init: Chip rev:         v3.1
+I (461) heap_init: Initializing. RAM available for dynamic allocation:
+I (468) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (474) heap_init: At 3FFB95F0 len 00026A10 (154 KiB): DRAM
+I (480) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (487) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (493) heap_init: At 40097384 len 00008C7C (35 KiB): IRAM
+I (501) spi_flash: detected chip: generic
+I (504) spi_flash: flash io: dio
+W (508) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (522) main_task: Started on CPU0
+I (532) main_task: Calling app_main()
+I (1562) wifi:wifi driver task: 3ffc2848, prio:23, stack:6656, core=0
+I (1572) wifi:wifi firmware version: ccaebfa
+I (1572) wifi:wifi certification version: v7.0
+I (1572) wifi:config NVS flash: enabled
+I (1572) wifi:config nano formating: disabled
+I (1572) wifi:Init data frame dynamic rx buffer num: 32
+I (1582) wifi:Init static rx mgmt buffer num: 5
+I (1582) wifi:Init management short buffer num: 32
+I (1592) wifi:Init dynamic tx buffer num: 32
+I (1592) wifi:Init static rx buffer size: 1600
+I (1592) wifi:Init static rx buffer num: 10
+I (1602) wifi:Init dynamic rx buffer num: 32
+I (1602) wifi_init: rx ba win: 6
+I (1612) wifi_init: accept mbox: 6
+I (1612) wifi_init: tcpip mbox: 32
+I (1612) wifi_init: udp mbox: 6
+I (1622) wifi_init: tcp mbox: 6
+I (1622) wifi_init: tcp tx win: 5760
+I (1632) wifi_init: tcp rx win: 5760
+I (1632) wifi_init: tcp mss: 1440
+I (1632) wifi_init: WiFi IRAM OP enabled
+I (1642) wifi_init: WiFi RX IRAM OP enabled
+W (1642) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+I (1692) phy_init: phy_version 4830,54550f7,Jun 20 2024,14:22:08
+W (1762) phy_init: saving new calibration data because of checksum failure, mode(0)
+I (1832) wifi:mode : sta (f4:65:0b:4a:93:d0)
+I (1832) wifi:enable tsf
+I (1832) wifi:Set ps type: 0, coexist: 0
+
+I (2262) wifi:new:<3,1>, old:<1,0>, ap:<255,255>, sta:<3,1>, prof:1, snd_ch_cfg:0x0
+I (2272) wifi:state: init -> auth (0xb0)
+I (2282) wifi:state: auth -> assoc (0x0)
+I (2292) wifi:state: assoc -> run (0x10)
+I (2302) wifi:connected with <SSID>, aid = 2, channel 3, 40U, bssid = 50:2b:73:32:66:e1
+I (2302) wifi:security: WPA2-PSK, phy: bgn, rssi: -80
+I (2322) wifi:pm start, type: 0
+
+I (2322) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (2322) wifi:AP's beacon interval = 102400 us, DTIM period = 3
+I (3822) esp_netif_handlers: sta ip: 192.168.0.144, mask: 255.255.255.0, gw: 192.168.0.1
+INFO,wifi,got_ip,192.168.0.144
+INFO,wifi,channel=3,rssi_dbm=-57,power_save=off
+I (3822) main_task: Returned from app_main()
+INFO,idf_version,v5.3.1-dirty
+INFO,chip,model=1,cores=2,revision=301
+INFO,cpu_mhz,240
+INFO,heap_free_start_bytes,214052
+INFO,firmware,FAGA-C2T revised protocol over UDP, device side (written Dec 2026)
+INFO,la,192.168.0.168:50000
+INFO,runs,50,warmup,3
+I (3872) wifi:<ba-add>idx:0 (ifx:0, 50:2b:73:32:66:e1), tid:0, ssn:5, winSize:64
+INFO,clock_sync,samples=50,best_rtt_ms=2.211
+RESULT,net_udp_rtt_probe_14B,50,3.690,3.981,2.211,29.934
+RUN,auth,-3,ok,dev_m1=50.730,dev_m2m3=375.230,wait_m2=20.137,la_m1=13.885,la_m3=6.482,la_span=403.380,to_verdict=458.026,e2e_est=457.236
+RUN,auth,-2,ok,dev_m1=51.177,dev_m2m3=376.529,wait_m2=15.991,la_m1=13.184,la_m3=6.644,la_span=400.438,to_verdict=455.703,e2e_est=453.019
+RUN,auth,-1,ok,dev_m1=50.572,dev_m2m3=376.063,wait_m2=17.513,la_m1=13.710,la_m3=6.109,la_span=401.287,to_verdict=455.370,e2e_est=453.760
+RUN,auth,0,ok,dev_m1=51.314,dev_m2m3=376.094,wait_m2=12.424,la_m1=10.259,la_m3=6.508,la_span=396.627,to_verdict=451.427,e2e_est=449.024
+RUN,auth,1,ok,dev_m1=50.596,dev_m2m3=376.202,wait_m2=20.432,la_m1=9.519,la_m3=7.355,la_span=405.623,to_verdict=472.131,e2e_est=461.675
+RUN,auth,2,ok,dev_m1=50.914,dev_m2m3=375.568,wait_m2=12.338,la_m1=9.671,la_m3=8.387,la_span=397.379,to_verdict=452.857,e2e_est=449.627
+RUN,auth,3,ok,dev_m1=50.883,dev_m2m3=375.909,wait_m2=16.347,la_m1=10.686,la_m3=5.949,la_span=401.708,to_verdict=456.497,e2e_est=455.422
+RUN,auth,4,ok,dev_m1=50.685,dev_m2m3=375.682,wait_m2=12.720,la_m1=9.881,la_m3=6.138,la_span=395.701,to_verdict=450.457,e2e_est=447.806
+RUN,auth,5,ok,dev_m1=50.928,dev_m2m3=376.093,wait_m2=12.855,la_m1=9.859,la_m3=6.365,la_span=396.493,to_verdict=451.215,e2e_est=448.919
+RUN,auth,6,ok,dev_m1=50.614,dev_m2m3=376.040,wait_m2=12.937,la_m1=10.432,la_m3=6.344,la_span=399.959,to_verdict=454.247,e2e_est=451.825
+RUN,auth,7,ok,dev_m1=50.366,dev_m2m3=376.901,wait_m2=12.686,la_m1=10.015,la_m3=6.534,la_span=397.412,to_verdict=451.660,e2e_est=449.113
+RUN,auth,8,ok,dev_m1=51.054,dev_m2m3=375.667,wait_m2=16.286,la_m1=13.700,la_m3=6.969,la_span=400.160,to_verdict=454.921,e2e_est=452.507
+RUN,auth,9,ok,dev_m1=50.381,dev_m2m3=375.458,wait_m2=12.724,la_m1=10.413,la_m3=7.041,la_span=396.876,to_verdict=451.626,e2e_est=448.412
+RUN,auth,10,ok,dev_m1=50.843,dev_m2m3=375.949,wait_m2=12.975,la_m1=9.665,la_m3=6.617,la_span=396.104,to_verdict=451.446,e2e_est=448.602
+RUN,auth,11,ok,dev_m1=50.366,dev_m2m3=378.837,wait_m2=12.731,la_m1=9.924,la_m3=6.419,la_span=399.593,to_verdict=453.355,e2e_est=451.363
+RUN,auth,12,ok,dev_m1=51.198,dev_m2m3=376.357,wait_m2=13.808,la_m1=9.677,la_m3=6.021,la_span=396.230,to_verdict=452.703,e2e_est=449.494
+RUN,auth,13,ok,dev_m1=50.610,dev_m2m3=376.247,wait_m2=16.647,la_m1=14.217,la_m3=7.484,la_span=402.524,to_verdict=456.704,e2e_est=454.349
+RUN,auth,14,ok,dev_m1=51.136,dev_m2m3=377.065,wait_m2=15.628,la_m1=12.998,la_m3=8.455,la_span=402.387,to_verdict=458.208,e2e_est=454.838
+RUN,auth,15,ok,dev_m1=50.553,dev_m2m3=375.424,wait_m2=19.755,la_m1=17.135,la_m3=6.715,la_span=403.180,to_verdict=457.767,e2e_est=455.043
+RUN,auth,16,ok,dev_m1=50.594,dev_m2m3=375.847,wait_m2=12.626,la_m1=9.892,la_m3=6.225,la_span=396.029,to_verdict=450.385,e2e_est=447.990
+RUN,auth,17,ok,dev_m1=51.740,dev_m2m3=376.150,wait_m2=11.981,la_m1=9.473,la_m3=6.368,la_span=395.931,to_verdict=451.193,e2e_est=448.925
+RUN,auth,18,ok,dev_m1=51.204,dev_m2m3=375.365,wait_m2=13.380,la_m1=10.793,la_m3=6.029,la_span=396.264,to_verdict=451.173,e2e_est=448.762
+RUN,auth,19,ok,dev_m1=50.962,dev_m2m3=377.083,wait_m2=20.266,la_m1=9.685,la_m3=6.213,la_span=407.267,to_verdict=462.170,e2e_est=463.519
+RUN,auth,20,ok,dev_m1=51.156,dev_m2m3=377.623,wait_m2=13.167,la_m1=10.585,la_m3=6.739,la_span=398.938,to_verdict=454.569,e2e_est=451.385
+RUN,auth,21,ok,dev_m1=50.905,dev_m2m3=375.432,wait_m2=11.913,la_m1=9.240,la_m3=6.491,la_span=394.997,to_verdict=451.401,e2e_est=447.239
+RUN,auth,22,ok,dev_m1=50.958,dev_m2m3=375.870,wait_m2=12.558,la_m1=9.888,la_m3=6.866,la_span=396.444,to_verdict=451.226,e2e_est=448.737
+RUN,auth,23,ok,dev_m1=50.503,dev_m2m3=375.392,wait_m2=11.703,la_m1=9.304,la_m3=6.190,la_span=394.717,to_verdict=448.795,e2e_est=446.419
+RUN,auth,24,ok,dev_m1=50.834,dev_m2m3=376.805,wait_m2=12.297,la_m1=9.662,la_m3=6.927,la_span=397.216,to_verdict=451.840,e2e_est=449.368
+RUN,auth,25,ok,dev_m1=50.488,dev_m2m3=375.265,wait_m2=12.445,la_m1=9.795,la_m3=6.755,la_span=395.613,to_verdict=449.972,e2e_est=447.426
+RUN,auth,26,ok,dev_m1=50.979,dev_m2m3=375.801,wait_m2=15.056,la_m1=12.439,la_m3=6.374,la_span=398.579,to_verdict=453.322,e2e_est=450.867
+RUN,auth,27,ok,dev_m1=50.706,dev_m2m3=376.419,wait_m2=13.442,la_m1=10.872,la_m3=6.557,la_span=398.385,to_verdict=456.157,e2e_est=450.376
+RUN,auth,28,ok,dev_m1=50.510,dev_m2m3=376.237,wait_m2=13.031,la_m1=10.452,la_m3=6.581,la_span=397.052,to_verdict=451.305,e2e_est=448.851
+RUN,auth,29,ok,dev_m1=50.671,dev_m2m3=376.121,wait_m2=12.348,la_m1=9.650,la_m3=6.272,la_span=396.009,to_verdict=450.554,e2e_est=448.029
+RUN,auth,30,ok,dev_m1=50.643,dev_m2m3=378.019,wait_m2=12.699,la_m1=9.857,la_m3=6.281,la_span=398.085,to_verdict=452.628,e2e_est=450.149
+RUN,auth,31,ok,dev_m1=50.759,dev_m2m3=375.704,wait_m2=12.617,la_m1=9.526,la_m3=6.358,la_span=395.754,to_verdict=450.400,e2e_est=448.059
+RUN,auth,32,ok,dev_m1=50.719,dev_m2m3=376.385,wait_m2=13.799,la_m1=10.382,la_m3=6.447,la_span=397.120,to_verdict=452.469,e2e_est=449.548
+RUN,auth,33,ok,dev_m1=50.494,dev_m2m3=375.777,wait_m2=12.828,la_m1=10.324,la_m3=6.311,la_span=396.376,to_verdict=450.647,e2e_est=448.122
+RUN,auth,34,ok,dev_m1=51.279,dev_m2m3=376.237,wait_m2=12.477,la_m1=9.606,la_m3=6.377,la_span=396.560,to_verdict=451.891,e2e_est=449.274
+RUN,auth,35,ok,dev_m1=50.505,dev_m2m3=376.944,wait_m2=12.564,la_m1=10.123,la_m3=6.034,la_span=397.023,to_verdict=451.240,e2e_est=448.749
+RUN,auth,36,ok,dev_m1=50.933,dev_m2m3=376.127,wait_m2=16.304,la_m1=9.251,la_m3=6.957,la_span=396.188,to_verdict=455.721,e2e_est=450.647
+RUN,auth,37,ok,dev_m1=50.569,dev_m2m3=376.485,wait_m2=14.265,la_m1=10.560,la_m3=7.379,la_span=398.526,to_verdict=453.896,e2e_est=450.947
+RUN,auth,38,ok,dev_m1=50.711,dev_m2m3=376.128,wait_m2=12.565,la_m1=9.850,la_m3=9.281,la_span=400.557,to_verdict=455.204,e2e_est=452.625
+RUN,auth,39,ok,dev_m1=51.170,dev_m2m3=376.898,wait_m2=14.494,la_m1=9.610,la_m3=6.682,la_span=397.252,to_verdict=454.283,e2e_est=450.864
+RUN,auth,40,ok,dev_m1=50.851,dev_m2m3=377.038,wait_m2=13.371,la_m1=9.760,la_m3=6.091,la_span=399.909,to_verdict=455.352,e2e_est=452.565
+RUN,auth,41,ok,dev_m1=50.982,dev_m2m3=376.138,wait_m2=11.640,la_m1=9.409,la_m3=6.624,la_span=396.026,to_verdict=450.528,e2e_est=448.124
+RUN,auth,42,ok,dev_m1=50.999,dev_m2m3=376.280,wait_m2=12.821,la_m1=9.678,la_m3=6.240,la_span=396.000,to_verdict=451.380,e2e_est=448.570
+RUN,auth,43,ok,dev_m1=50.533,dev_m2m3=376.246,wait_m2=11.701,la_m1=9.468,la_m3=6.307,la_span=395.870,to_verdict=449.759,e2e_est=447.519
+I (26162) wifi:<ba-add>idx:1 (ifx:0, 50:2b:73:32:66:e1), tid:6, ssn:0, winSize:64
+RUN,auth,44,ok,dev_m1=51.115,dev_m2m3=377.197,wait_m2=13.439,la_m1=9.687,la_m3=6.187,la_span=397.893,to_verdict=453.590,e2e_est=450.884
+RUN,auth,45,ok,dev_m1=50.781,dev_m2m3=377.187,wait_m2=12.264,la_m1=9.969,la_m3=7.027,la_span=397.991,to_verdict=452.261,e2e_est=449.919
+RUN,auth,46,ok,dev_m1=50.991,dev_m2m3=377.021,wait_m2=14.188,la_m1=11.568,la_m3=6.725,la_span=399.238,to_verdict=454.004,e2e_est=451.539
+RUN,auth,47,ok,dev_m1=50.438,dev_m2m3=375.251,wait_m2=12.089,la_m1=9.830,la_m3=6.158,la_span=395.934,to_verdict=450.592,e2e_est=447.502
+RUN,auth,48,ok,dev_m1=51.109,dev_m2m3=375.800,wait_m2=12.682,la_m1=9.962,la_m3=6.912,la_span=396.471,to_verdict=451.603,e2e_est=448.940
+RUN,auth,49,ok,dev_m1=50.787,dev_m2m3=376.381,wait_m2=12.325,la_m1=10.050,la_m3=6.771,la_span=397.022,to_verdict=451.284,e2e_est=448.947
+CHECK,phase3_network,PASS (accepted=53, failed_or_lost=0)
+RESULT,P3_device_create_M1,50,50.820,0.290,50.366,51.740
+RESULT,P3_device_process_M2_create_M3,50,376.283,0.728,375.251,378.837
+RESULT,P3_device_compute_total,50,427.103,0.791,425.689,429.203
+RESULT,P3_LA_process_M1_create_M2,50,10.365,1.435,9.240,17.135
+RESULT,P3_LA_verify_M3,50,6.661,0.643,5.949,9.281
+RESULT,P3_wait_M1sent_to_M2recv,50,13.613,2.082,11.640,20.432
+RESULT,P3_LA_span_M1recv_to_accept,50,397.944,2.660,394.717,407.267
+RESULT,P3_end_to_end_device_start_to_LA_accept_est,50,450.388,3.274,446.419,463.519
+RESULT,P3_device_start_to_verdict_recv,50,453.200,3.740,448.795,472.131
+CHECK,phase4_network_k1,PASS (epochs_processed=53, rejected=0, LA_acks_ok=53, LA_acks_failed=0, last_group_key_matches_LA=1, frame=118 B)
+RESULT,P4_device_epoch_k1_incl_ACK,50,1.353,0.006,1.346,1.369
+CHECK,phase4_network_k5,PASS (epochs_processed=53, rejected=0, LA_acks_ok=53, LA_acks_failed=0, last_group_key_matches_LA=1, frame=422 B)
+RESULT,P4_device_epoch_k5_incl_ACK,50,1.439,0.017,1.431,1.518
+CHECK,phase4_network_k10,PASS (epochs_processed=53, rejected=0, LA_acks_ok=53, LA_acks_failed=0, last_group_key_matches_LA=1, frame=802 B)
+RESULT,P4_device_epoch_k10_incl_ACK,50,1.552,0.008,1.535,1.560
+CHECK,phase4_network_k18,PASS (epochs_processed=53, rejected=0, LA_acks_ok=53, LA_acks_failed=0, last_group_key_matches_LA=1, frame=1410 B)
+RESULT,P4_device_epoch_k18_incl_ACK,50,1.733,0.006,1.720,1.751
+INFO,done,ok
+INFO,heap_free_end_bytes,212856
+INFO,heap_min_free_bytes,204868
+INFO,task_stack_high_water_bytes,13152
+--- To exit from IDF monitor please use "Ctrl+]". Alternatively, you can use Ctrl+T Ctrl+X to exit.
+

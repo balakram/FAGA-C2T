@@ -1,0 +1,14 @@
+menu "FAGA-C2T experiment"
+config FAGA_WIFI_SSID
+    string "Wi-Fi network name (SSID)"
+    default "my-wifi"
+config FAGA_WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+config FAGA_LA_IP
+    string "IPv4 address of the laptop running la_server.py"
+    default "192.168.1.100"
+config FAGA_LA_PORT
+    int "UDP port of la_server.py"
+    default 50000
+endmenu
