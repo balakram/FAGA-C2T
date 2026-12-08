@@ -1,0 +1,130 @@
+// FAGA-C2T v2 -- Verifpal model of Phases 3-4 (mutual authentication,
+// pairwise key, group-key delivery) with post-session long-term-key reveal.
+//
+// Abstractions (stated in the manuscript):
+//  * K_s and K_w are released only on acceptance; this is modelled by a second
+//    HKDF call placed after the signature/MAC checks.
+//  * Certificateless key: d = R + Z (mod q) is abstracted as d = HASH(r, z):
+//    signing requires BOTH the device secret value r and the PCS partial key z.
+//    Registration (Phase 2) runs over the authenticated provisioning channel,
+//    modelled by guarded (tamper-proof, but public) delivery of public keys.
+//  * Timestamps are abstracted as fresh nonces; Schnorr = SIGN/SIGNVERIF.
+//  * Phase[1] reveals ALL long-term secrets (r, z, dF, msk) after the session
+//    completes -> the confidentiality queries in phase 1 test forward secrecy.
+
+attacker[active]
+
+principal PCS[
+	knows private msk
+	knows private z
+	pk = PUBKEY(msk)
+]
+
+principal SD[
+	knows public idD, idF, tagF, tagD, tagFc, tagDc, eps
+	knows private r
+	knows private z
+	d = HASH(r, z)
+	qD = PUBKEY(d)
+]
+
+principal LA[
+	knows public idD, idF, tagF, tagD, tagFc, tagDc, eps
+	knows private dF
+	qF = PUBKEY(dF)
+]
+
+// Phase 2 (registration): PCS-signed records give authentic public keys.
+SD -> LA: [qD]
+LA -> SD: [qF]
+
+// ---------------- Phase 3: M1
+principal SD[
+	generates nD, eA
+	eD = PUBKEY(eA)
+]
+SD -> LA: nD, eD
+
+// ---------------- Phase 3: M2
+principal LA[
+	generates nF, eB
+	eF = PUBKEY(eB)
+	zL = DH_KEX(eD, eB)
+	sidL = HASH(CONCAT(idD, idF), nD, nF, eD, eF)
+	kmL, kxL = HKDF(sidL, zL, nil)
+	sigF = SIGN(dF, CONCAT(tagF, sidL))
+	tauF = MAC(kmL, CONCAT(tagFc, sidL))
+]
+LA -> SD: nF, eF, sigF, tauF
+
+// ---------------- Phase 3: M3
+principal SD[
+	zD = DH_KEX(eF, eA)
+	sidD = HASH(CONCAT(idD, idF), nD, nF, eD, eF)
+	kmD, kxD = HKDF(sidD, zD, nil)
+	_ = SIGNVERIF(qF, CONCAT(tagF, sidD), sigF)?
+	_ = ASSERT(MAC(kmD, CONCAT(tagFc, sidD)), tauF)?
+	sigD = SIGN(d, CONCAT(tagD, sidD))
+	tauD = MAC(kmD, CONCAT(tagDc, sidD))
+	// session/wrap keys are released only after both checks succeed
+	ksD, kwD = HKDF(sidD, kxD, nil)
+]
+SD -> LA: sigD, tauD
+
+principal LA[
+	_ = SIGNVERIF(qD, CONCAT(tagD, sidL), sigD)?
+	_ = ASSERT(MAC(kmL, CONCAT(tagDc, sidL)), tauD)?
+	ksL, kwL = HKDF(sidL, kxL, nil)
+]
+
+// ---------------- Phase 4: group-key delivery (wrapped under kw)
+principal LA[
+	generates seed, gn
+	mh = HASH(eps, idD)
+	gkWrap = AEAD_ENC(kwL, gn, seed, CONCAT(idF, eps, idD, mh))
+	gkLa = HKDF(mh, seed, nil)
+]
+LA -> SD: gn, gkWrap
+
+principal SD[
+	mhD = HASH(eps, idD)
+	seedD = AEAD_DEC(kwD, gn, gkWrap, CONCAT(idF, eps, idD, mhD))?
+	gkDev = HKDF(mhD, seedD, nil)
+	generates appMsg, an
+	appCt = AEAD_ENC(ksD, an, appMsg, sidD)
+	grpCt = AEAD_ENC(gkDev, an, appMsg, eps)
+]
+SD -> LA: an, appCt, grpCt
+
+principal LA[
+	appMsgL = AEAD_DEC(ksL, an, appCt, sidL)?
+]
+
+// ---------------- post-session compromise of every long-term secret
+phase[1]
+
+principal SD[
+	leaks r, z
+]
+principal LA[
+	leaks dF
+]
+principal PCS[
+	leaks msk
+]
+
+queries[
+	authentication? SD -> LA: sigD
+	authentication? SD -> LA: tauD
+	authentication? LA -> SD: sigF
+	authentication? LA -> SD: tauF
+	authentication? LA -> SD: gkWrap
+	confidentiality? ksD
+	confidentiality? kwD
+	confidentiality? ksL
+	confidentiality? seed
+	confidentiality? gkDev
+	confidentiality? appMsg
+	freshness? eF
+	freshness? eD
+]

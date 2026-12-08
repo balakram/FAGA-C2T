@@ -1,0 +1,6 @@
+# FAGA-C2T benchmark: run the ESP32 at 240 MHz, as stated in the paper
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+# Keep the task watchdog from resetting the board during long loops
+CONFIG_ESP_TASK_WDT_PANIC=n
+# Larger main task stack (benchmark runs in its own 16 KB task anyway)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192

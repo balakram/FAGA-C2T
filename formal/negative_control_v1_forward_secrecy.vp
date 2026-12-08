@@ -1,0 +1,41 @@
+// Negative control: the FIRST-SUBMISSION (v1) session derivation, reduced to
+// its forward-secrecy-relevant core (Reviewer 2, Comment 5).
+// The device recovers ecdh = R_i * K_LA with its LONG-TERM scalar r, and the
+// (XOR masking with H(ecdh) is abstracted as ENC under H(ecdh).)
+// PCS computes ecdh = R_n * K_pub,i.  The PCS ephemeral rn is erased.
+// Expected: confidentiality of sk FAILS once r is revealed after the session.
+attacker[passive]
+
+principal SD[
+	knows private r
+	kpub = PUBKEY(r)
+]
+SD -> PCS: [kpub]
+
+principal PCS[
+	knows public nn, tn
+	generates rn, kn1
+	kla = PUBKEY(rn)
+	ecdhP = DH_KEX(kpub, rn)
+	xn = ENC(HASH(ecdhP), kn1)
+	f = HASH(kla, xn, nn)
+	keyj = ENC(HASH(ecdhP), f)
+	skP = HASH(tn, f, xn)
+]
+PCS -> SD: kla, xn, keyj
+
+principal SD[
+	knows public nn, tn
+	ecdhD = DH_KEX(kla, r)
+	fD = DEC(HASH(ecdhD), keyj)
+	skD = HASH(tn, fD, xn)
+]
+
+phase[1]
+principal SD[
+	leaks r
+]
+
+queries[
+	confidentiality? skD
+]

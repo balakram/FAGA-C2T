@@ -1,0 +1,98 @@
+/* FAGA-C2T v2 -- Tamarin model of Phase 3 with post-session long-term reveal.
+   STATUS: written during the revision but NOT EXECUTED (Tamarin could not be
+   installed in the revision environment).
+   Run:  tamarin-prover --prove faga_c2t_v2.spthy
+   Expected: all lemmas verified. Report the exact output if you use it. */
+theory FAGA_C2T_v2
+begin
+
+builtins: diffie-hellman, hashing, signing
+
+functions: kdfm/2, kdfs/2, kdfw/2, mac/2, cl/2
+
+/* Phase 2 abstraction: authentic public keys; d = cl(R, Z) */
+rule Register_Device:
+  [ Fr(~r), Fr(~z) ]
+--[ Registered($D) ]->
+  [ !LtkD($D, cl(~r, ~z)), !SecretsD($D, ~r, ~z), !PkD($D, pk(cl(~r, ~z))), Out(pk(cl(~r, ~z))) ]
+
+rule Register_LA:
+  [ Fr(~dF) ]
+--[ Registered($F) ]->
+  [ !LtkF($F, ~dF), !PkF($F, pk(~dF)), Out(pk(~dF)) ]
+
+rule Reveal_Device:
+  [ !SecretsD($D, r, z) ] --[ RevealD($D) ]-> [ Out(<r, z>) ]
+
+rule Reveal_LA:
+  [ !LtkF($F, dF) ] --[ RevealF($F) ]-> [ Out(dF) ]
+
+/* M1 */
+rule D_M1:
+  [ !LtkD($D, d), Fr(~a), Fr(~nD) ]
+-->
+  [ D_St1($D, $F, ~a, ~nD), Out(<$D, $F, ~nD, 'g'^~a>) ]
+
+/* M2 */
+rule F_M2:
+  let eF  = 'g'^~b
+      z   = eD^~b
+      sid = h(<$D, $F, nD, ~nF, eD, eF>)
+      km  = kdfm(z, sid)
+  in
+  [ !LtkF($F, dF), !PkD($D, qD), In(<$D, $F, nD, eD>), Fr(~b), Fr(~nF) ]
+--[ FRunning($D, $F, sid) ]->
+  [ F_St1($D, $F, sid, z, qD),
+    Out(<$F, ~nF, eF, sign(<'F-auth', sid>, dF), mac(km, <'F-conf', sid>)>) ]
+
+/* M3 */
+rule D_M3:
+  let eD  = 'g'^~a
+      z   = eF^~a
+      sid = h(<$D, $F, ~nD, nF, eD, eF>)
+      km  = kdfm(z, sid)
+      ks  = kdfs(z, sid)
+  in
+  [ D_St1($D, $F, ~a, ~nD), !LtkD($D, d), !PkF($F, qF),
+    In(<$F, nF, eF, sigF, tauF>) ]
+--[ Eq(verify(sigF, <'F-auth', sid>, qF), true), Eq(tauF, mac(km, <'F-conf', sid>)),
+    DRunning($D, $F, sid), DAccept($D, $F, sid, ks) ]->
+  [ Out(<$D, sign(<'D-auth', sid>, d), mac(km, <'D-conf', sid>)>) ]
+
+rule F_Accept:
+  let km = kdfm(z, sid)
+      ks = kdfs(z, sid)
+  in
+  [ F_St1($D, $F, sid, z, qD), In(<$D, sigD, tauD>) ]
+--[ Eq(verify(sigD, <'D-auth', sid>, qD), true), Eq(tauD, mac(km, <'D-conf', sid>)),
+    FAccept($D, $F, sid, ks) ]->
+  [ ]
+
+restriction Equality: "All x y #i. Eq(x, y) @i ==> x = y"
+
+lemma executable:
+  exists-trace "Ex D F sid k #i #j. DAccept(D, F, sid, k) @i & FAccept(D, F, sid, k) @j"
+
+/* LA accepts => device ran with same sid, unless device was revealed BEFORE */
+lemma auth_LA_to_D_injective:
+  "All D F sid k #i. FAccept(D, F, sid, k) @i ==>
+     ( (Ex #j. DRunning(D, F, sid) @j & #j < #i
+         & not (Ex D2 F2 k2 #i2. FAccept(D2, F2, sid, k2) @i2 & not (#i2 = #i)))
+     | (Ex #r. RevealD(D) @r & #r < #i) )"
+
+lemma auth_D_to_LA:
+  "All D F sid k #i. DAccept(D, F, sid, k) @i ==>
+     ( (Ex #j. FRunning(D, F, sid) @j & #j < #i)
+     | (Ex #r. RevealF(F) @r & #r < #i) )"
+
+/* Perfect forward secrecy: reveals AFTER acceptance do not expose ks */
+lemma pfs_device_key:
+  "All D F sid k #i #k. DAccept(D, F, sid, k) @i & K(k) @k ==>
+     (Ex #r. RevealD(D) @r & #r < #i) | (Ex #r. RevealF(F) @r & #r < #i)"
+
+/* KCI: device's own key revealed does not let the attacker impersonate F to D */
+lemma kci_device:
+  "All D F sid k #i. DAccept(D, F, sid, k) @i ==>
+     (Ex #j. FRunning(D, F, sid) @j) | (Ex #r. RevealF(F) @r & #r < #i)"
+
+end

@@ -1,0 +1,105 @@
+(* FAGA-C2T v2 -- ProVerif 2.x model of Phase 3 (mutual authentication,
+   pairwise key) and Phase 4 (group-key delivery) with post-session reveal of
+   all long-term secrets (forward secrecy).
+   STATUS: written during the revision but NOT EXECUTED (ProVerif could not be
+   installed in the revision environment). Run:  proverif faga_c2t_v2.pv
+   Expected: all queries "is true".  Report the exact output if you use it. *)
+
+free c: channel.
+
+type G.
+type exponent.
+type key.
+type nonce.
+
+const g: G [data].
+fun exp(G, exponent): G.
+equation forall x: exponent, y: exponent; exp(exp(g, x), y) = exp(exp(g, y), x).
+
+(* certificateless signing key d = R + Z, abstracted as cl(R, Z) *)
+fun cl(exponent, exponent): exponent.
+
+(* Schnorr signatures (EUF-CMA abstraction) *)
+fun sign(bitstring, exponent): bitstring.
+fun verify(bitstring, bitstring, G): bool
+reduc forall m: bitstring, d: exponent; verify(sign(m, d), m, exp(g, d)) = true.
+
+(* hashes / KDF / MAC / AEAD *)
+fun hsid(bitstring): bitstring.
+fun kdfm(G, bitstring): key.
+fun kdfs(G, bitstring): key.
+fun kdfw(G, bitstring): key.
+fun gkdf(bitstring, bitstring): key.
+fun mac(key, bitstring): bitstring.
+fun aenc(key, nonce, bitstring, bitstring): bitstring.
+fun adec(key, nonce, bitstring, bitstring): bitstring
+reduc forall k: key, n: nonce, m: bitstring, ad: bitstring;
+      adec(k, n, aenc(k, n, m, ad), ad) = m.
+
+free idD, idF: bitstring.
+const tagF, tagD, tagFc, tagDc, tagGK: bitstring.
+
+free appMsg: bitstring [private].
+free grpMsg: bitstring [private].
+
+event DRunning(bitstring, bitstring, bitstring).
+event DAccept(bitstring, bitstring, bitstring).
+event FRunning(bitstring, bitstring, bitstring).
+event FAccept(bitstring, bitstring, bitstring).
+
+(* G1: injective agreement in both directions *)
+query a: bitstring, b: bitstring, s: bitstring;
+      inj-event(FAccept(a, b, s)) ==> inj-event(DRunning(a, b, s)).
+query a: bitstring, b: bitstring, s: bitstring;
+      inj-event(DAccept(a, b, s)) ==> inj-event(FRunning(a, b, s)).
+(* G2/G3/G5: secrecy of data under K_s and under GK, even after phase-1 reveal *)
+query attacker(appMsg) phase 1.
+query attacker(grpMsg) phase 1.
+
+let SD(d: exponent, qF: G) =
+  new a: exponent; new nD: nonce;
+  let eD = exp(g, a) in
+  out(c, (idD, idF, nD, eD));
+  in(c, (=idF, nF: nonce, eF: G, sigF: bitstring, tauF: bitstring));
+  let z = exp(eF, a) in
+  let sid = hsid((idD, idF, nD, nF, eD, eF)) in
+  let km = kdfm(z, sid) in
+  if verify(sigF, (tagF, sid), qF) = true then
+  if tauF = mac(km, (tagFc, sid)) then
+  event DRunning(idD, idF, sid);
+  out(c, (idD, sign((tagD, sid), d), mac(km, (tagDc, sid))));
+  let ks = kdfs(z, sid) in
+  let kw = kdfw(z, sid) in
+  event DAccept(idD, idF, sid);
+  new n1: nonce;
+  out(c, (n1, aenc(ks, n1, appMsg, sid)));
+  in(c, (nu: nonce, cgk: bitstring));
+  let seed = adec(kw, nu, cgk, (idF, idD)) in
+  let gk = gkdf(seed, (tagGK, idF)) in
+  new n2: nonce;
+  out(c, (n2, aenc(gk, n2, grpMsg, idF))).
+
+let LA(dF: exponent, qD: G) =
+  in(c, (=idD, =idF, nD: nonce, eD: G));
+  new b: exponent; new nF: nonce;
+  let eF = exp(g, b) in
+  let z = exp(eD, b) in
+  let sid = hsid((idD, idF, nD, nF, eD, eF)) in
+  let km = kdfm(z, sid) in
+  event FRunning(idD, idF, sid);
+  out(c, (idF, nF, eF, sign((tagF, sid), dF), mac(km, (tagFc, sid))));
+  in(c, (=idD, sigD: bitstring, tauD: bitstring));
+  if verify(sigD, (tagD, sid), qD) = true then
+  if tauD = mac(km, (tagDc, sid)) then
+  event FAccept(idD, idF, sid);
+  let kw = kdfw(z, sid) in
+  new seed: bitstring; new nu: nonce;
+  out(c, (nu, aenc(kw, nu, seed, (idF, idD)))).
+
+process
+  new r: exponent; new zp: exponent; new dF: exponent; new msk: exponent;
+  let d = cl(r, zp) in
+  out(c, (exp(g, d), exp(g, dF), exp(g, msk)));
+  ( (! SD(d, exp(g, dF)))
+  | (! LA(dF, exp(g, d)))
+  | (phase 1; out(c, (r, zp, dF, msk))) )

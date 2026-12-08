@@ -1,0 +1,151 @@
+C:\Users\bala\workspace\FAGA-C2T_esp32_bench\esp32_bench>idf.py -p COM3 -b 115200 flash
+Executing action: flash
+Running ninja in directory C:\Users\bala\workspace\FAGA-C2T_esp32_bench\esp32_bench\build
+Executing "ninja flash"...
+[1/5] cmd.exe /C "cd /D C:\Users\bala\workspace\F...esp32_bench/esp32_bench/build/faga_c2t_bench.bin"
+faga_c2t_bench.bin binary size 0x486e0 bytes. Smallest app partition is 0x100000 bytes. 0xb7920 bytes (72%) free.
+[1/1] cmd.exe /C "cd /D C:\Users\bala\workspace\F...ench/esp32_bench/build/bootloader/bootloader.bin"
+Bootloader binary size 0x6880 bytes. 0x780 bytes (7%) free.
+[2/3] cmd.exe /C "cd /D C:\Espressif\frameworks\e...ch.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.8.1
+Serial port COM3
+Connecting.....
+Chip is ESP32-D0WD-V3 (revision v3.1)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: f4:65:0b:4a:93:d0
+Uploading stub...
+Running stub...
+Stub running...
+Configuring flash size...
+Flash will be erased from 0x00001000 to 0x00007fff...
+Flash will be erased from 0x00010000 to 0x00058fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 26752 bytes to 16362...
+Writing at 0x00001000... (100 %)
+Wrote 26752 bytes (16362 compressed) at 0x00001000 in 1.8 seconds (effective 117.4 kbit/s)...
+Hash of data verified.
+Compressed 296672 bytes to 170932...
+Writing at 0x00010000... (9 %)
+Writing at 0x0001a823... (18 %)
+Writing at 0x0001f662... (27 %)
+Writing at 0x00026dbe... (36 %)
+Writing at 0x0002cb49... (45 %)
+Writing at 0x00032bb3... (54 %)
+Writing at 0x00038848... (63 %)
+Writing at 0x0003ebe2... (72 %)
+Writing at 0x000447af... (81 %)
+Writing at 0x0004b063... (90 %)
+Writing at 0x00055e20... (100 %)
+Wrote 296672 bytes (170932 compressed) at 0x00010000 in 15.3 seconds (effective 155.1 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.1 seconds (effective 415.1 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+TORY=C:/Users/bala/workspace/FAGA-C2T_esp32_bench/esp32_bench/build -P C:/Espressif/frameworks/esp-idf-v5.3.1/components/esptool_py/run_serial_tool.cmake"
+Done
+
+C:\Users\bala\workspace\FAGA-C2T_esp32_bench\esp32_bench>idf.py -p COM3 monitor
+Executing action: monitor
+Running idf_monitor in directory C:\Users\bala\workspace\FAGA-C2T_esp32_bench\esp32_bench
+Executing "C:\Espressif\python_env\idf5.3_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.3.1\tools/idf_monitor.py -p COM3 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\bala\workspace\FAGA-C2T_esp32_bench\esp32_bench\build\faga_c2t_bench.elf --force-color -m 'C:\Espressif\python_env\idf5.3_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.3.1\tools\idf.py' '-p' 'COM3'"...
+--- Warning: GDB cannot open serial ports accessed as COMx
+--- Using \\.\COM3 instead...
+--- esp-idf-monitor 1.5.0 on \\.\COM3 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7176
+load:0x40078000,len:15564
+ho 0 tail 12 room 4
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+
+load:0x40080404,len:3904
+entry 0x40080640
+I (31) boot: ESP-IDF v5.3.1-dirty 2nd stage bootloader
+I (31) boot: compile time Dec  2 2026 13:36:26
+I (31) boot: Multicore bootloader
+I (36) boot: chip revision: v3.1
+I (40) boot.esp32: SPI Speed      : 40MHz
+I (44) boot.esp32: SPI Mode       : DIO
+I (49) boot.esp32: SPI Flash Size : 2MB
+I (53) boot: Enabling RNG early entropy source...
+I (59) boot: Partition Table:
+I (62) boot: ## Label            Usage          Type ST Offset   Length
+I (70) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (77) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (85) boot:  2 factory          factory app      00 00 00010000 00100000
+I (92) boot: End of partition table
+I (96) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=12fa4h ( 77732) map
+I (131) esp_image: segment 1: paddr=00022fcc vaddr=3ffb0000 size=0234ch (  9036) load
+I (135) esp_image: segment 2: paddr=00025320 vaddr=40080000 size=0acf8h ( 44280) load
+I (155) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=268a8h (157864) map
+I (209) esp_image: segment 4: paddr=000568d0 vaddr=4008acf8 size=01de4h (  7652) load
+I (219) boot: Loaded app from partition at offset 0x10000
+I (219) boot: Disabling RNG early entropy source...
+I (232) cpu_start: Multicore app
+I (240) cpu_start: Pro cpu start user code
+I (240) cpu_start: cpu freq: 240000000 Hz
+I (240) app_init: Application information:
+I (243) app_init: Project name:     faga_c2t_bench
+I (249) app_init: App version:      1
+I (253) app_init: Compile time:     Dec  2 2026 13:36:10
+I (259) app_init: ELF file SHA256:  c22e08c2e...
+I (264) app_init: ESP-IDF:          v5.3.1-dirty
+I (269) efuse_init: Min chip rev:     v0.0
+I (274) efuse_init: Max chip rev:     v3.99
+I (279) efuse_init: Chip rev:         v3.1
+I (284) heap_init: Initializing. RAM available for dynamic allocation:
+I (291) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (297) heap_init: At 3FFB32E0 len 0002CD20 (179 KiB): DRAM
+I (303) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (310) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (316) heap_init: At 4008CADC len 00013524 (77 KiB): IRAM
+I (324) spi_flash: detected chip: generic
+I (327) spi_flash: flash io: dio
+W (331) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (345) main_task: Started on CPU0
+I (355) main_task: Calling app_main()
+I (1355) main_task: Returned from app_main()
+
+INFO,firmware,FAGA-C2T revised-protocol benchmark (written Dec 2026)
+INFO,idf_version,v5.3.1-dirty
+INFO,chip,model=1,cores=2,revision=301
+INFO,cpu_mhz,240
+INFO,mbedtls_hardware_mpi,enabled
+INFO,mbedtls_hardware_sha,enabled
+INFO,mbedtls_hardware_aes,enabled
+INFO,runs,50,warmup,3
+INFO,heap_free_start_bytes,291000
+CHECK,primitives,PASS (errors=0, tampered_sig_rejected=1, tampered_ct_rejected=1)
+RESULT,T_mo_scalar_mult_base_point,50,50.325,0.224,49.848,50.804
+RESULT,T_mo_scalar_mult_arbitrary_point,50,131.161,0.359,130.418,132.009
+RESULT,double_scalar_mult_sG_plus_cQ,50,185.377,0.481,184.268,186.640
+RESULT,point_decompress_and_validate,50,6.090,0.068,5.930,6.235
+RESULT,T_h_SHA256_one_block,50,0.149,0.003,0.145,0.154
+RESULT,HMAC_SHA256_short,50,0.371,0.000,0.371,0.372
+RESULT,HKDF_SHA256_L128,50,0.941,0.001,0.941,0.942
+RESULT,Schnorr_sign,50,52.376,0.238,51.822,53.059
+RESULT,Schnorr_verify,50,187.380,0.345,186.756,188.252
+RESULT,T_e_AES256GCM_encrypt_32B,50,0.343,0.001,0.343,0.344
+RESULT,T_d_AES256GCM_decrypt_32B,50,0.154,0.000,0.154,0.155
+CHECK,phase3,PASS (failed_runs=0 of 53)
+RESULT,Phase3_device_create_M1,50,50.686,0.436,49.844,51.454
+RESULT,Phase3_device_process_M2_create_M3,50,380.135,0.895,378.470,381.636
+RESULT,Phase3_device_total,50,430.821,0.659,429.582,431.976
+CHECK,phase4,PASS (failed_runs=0 of 53, k=10, frame=800 B)
+RESULT,Phase4_member_epoch_k10_incl_ACK,50,1.027,0.000,1.027,1.027
+INFO,heap_free_end_bytes,290416
+INFO,heap_min_free_bytes,281752
+INFO,task_stack_high_water_bytes,9204
+INFO,done,ok
