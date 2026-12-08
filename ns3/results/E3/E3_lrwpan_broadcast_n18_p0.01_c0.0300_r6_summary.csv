@@ -1,0 +1,2 @@
+link,scheme,n,loss,churn,run,la_busy_frac,phy_frames,phy_bytes,members_end,not_member_end,bytes_ACK,count_ACK,bytes_GKD_bcast,count_GKD_bcast,bytes_GKD_resend,count_GKD_resend,bytes_M1,count_M1,bytes_M2,count_M2,bytes_M3,count_M3
+lrwpan,broadcast,18,0.01,0.03,6,0.000913409,4985,300639,17,0,38556,918,72820,60,17100,114,4368,48,8413,47,5244,46

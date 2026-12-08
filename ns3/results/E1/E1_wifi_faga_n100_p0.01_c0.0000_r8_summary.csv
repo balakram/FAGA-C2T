@@ -1,0 +1,2 @@
+link,scheme,n,loss,churn,run,la_busy_frac,phy_frames,phy_bytes,members_end,not_member_end,bytes_ACK,count_ACK,bytes_GKD_unicast,count_GKD_unicast,bytes_M1,count_M1,bytes_M2,count_M2,bytes_M3,count_M3
+wifi,faga,100,0.01,0,8,0.0278343,3011,300521,98,2,6468,154,23100,154,14287,157,17542,98,11172,98

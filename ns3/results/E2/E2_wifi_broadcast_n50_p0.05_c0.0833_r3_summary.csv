@@ -1,0 +1,2 @@
+link,scheme,n,loss,churn,run,la_busy_frac,phy_frames,phy_bytes,members_end,not_member_end,bytes_ACK,count_ACK,bytes_GKD_bcast,count_GKD_bcast,bytes_GKD_resend,count_GKD_resend,bytes_M1,count_M1,bytes_M2,count_M2,bytes_M3,count_M3
+wifi,broadcast,50,0.05,0.0833333,3,0.0023451,28931,3852573,48,0,250782,5971,467530,137,65100,434,10829,119,21301,119,13566,119

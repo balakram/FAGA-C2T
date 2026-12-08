@@ -1,0 +1,2 @@
+link,scheme,n,loss,churn,run,la_busy_frac,phy_frames,phy_bytes,members_end,not_member_end,bytes_M1,count_M1,bytes_M2,count_M2,bytes_M3,count_M3
+wifi,unicast,100,0,0,2,3.4486,6834,703692,0,100,164983,1813,91648,512,32262,283
