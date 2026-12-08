@@ -1,0 +1,24 @@
+940 runs on 2 cores; params status = measured
+  50 runs done
+  100 runs done
+  150 runs done
+  200 runs done
+  250 runs done
+  300 runs done
+  350 runs done
+  400 runs done
+  450 runs done
+  500 runs done
+  550 runs done
+  600 runs done
+  650 runs done
+  700 runs done
+  750 runs done
+  800 runs done
+  850 runs done
+  900 runs done
+all runs finished
+E1: 24 configurations -> results/tables/E1.csv/.md
+E2: 36 configurations -> results/tables/E2.csv/.md
+E3: 18 configurations -> results/tables/E3.csv/.md
+E4: 16 configurations -> results/tables/E4.csv/.md
